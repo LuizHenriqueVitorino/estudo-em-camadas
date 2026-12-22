@@ -1,7 +1,7 @@
 (() => {
   if (window.top !== window.self) return;
   const page = location.href.split('#')[0];
-  let toolbar, editor, timer;
+  let toolbar, editor, timer, consent = false;
   const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, '0')).join('');
   const send = async message => {
     const result = await chrome.runtime.sendMessage(message);
@@ -57,7 +57,7 @@
     return range;
   }
   async function paint() {
-    if (!document.body || !globalThis.CSS?.highlights || !globalThis.Highlight) return;
+    if (!consent || !document.body || !globalThis.CSS?.highlights || !globalThis.Highlight) return;
     const items = await send({ type: 'get' });
     const nodes = textNodes(), full = nodes.map(n => n.data).join('');
     for (const color of ['yellow', 'blue', 'purple']) {
@@ -123,6 +123,14 @@
     if (!selection || selection.isCollapsed || !selection.rangeCount) { closeToolbar(); return; }
     const range = selection.getRangeAt(0);
     if (range.commonAncestorContainer.parentElement?.closest('#ec-toolbar,#ec-editor')) return;
+    if (!consent) {
+      closeToolbar();
+      const rect = range.getBoundingClientRect();
+      toolbar = document.createElement('div'); toolbar.id = 'ec-toolbar';
+      toolbar.textContent = 'Abra o painel da extensão para ativar.';
+      document.body.append(toolbar); position(toolbar, rect.left, rect.bottom + 8);
+      return;
+    }
     const data = capture(range);
     if (!data?.quote.trim()) { closeToolbar(); return; }
     const rect = range.getBoundingClientRect();
@@ -150,6 +158,17 @@
   document.addEventListener('mousedown', e => {
     if (!e.target.closest?.('#ec-toolbar')) closeToolbar();
   });
-  chrome.storage.onChanged.addListener(changes => { if (changes.items) paint().catch(console.error); });
-  paint().catch(console.error);
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local') return;
+    if (changes.preferences) {
+      consent = !!changes.preferences.newValue?.consent;
+      closeToolbar();
+      paint().catch(console.error);
+    }
+    if (changes.items) paint().catch(console.error);
+  });
+  chrome.storage.local.get('preferences').then(result => {
+    consent = !!result.preferences?.consent;
+    return paint();
+  }).catch(console.error);
 })();

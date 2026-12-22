@@ -30,3 +30,7 @@ label { display: block; margin: 8px 0; }
 [hidden] { display: none !important; }
 .card-source { margin: 5px 0 10px; }
 .entry > button { margin-top: 4px; }
+.choice { display: flex; align-items: center; gap: 8px; margin: 14px 0; }
+.choice input { width: auto; }
+main > p { margin-bottom: 10px; }
+main > h2:not(:first-child) { margin-top: 22px; }

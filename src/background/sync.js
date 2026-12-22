@@ -77,9 +77,9 @@ async function reconcile() {
   return items;
 }
 
-async function changeRecord(id, item) {
+async function changeRecord(id, item, syncEnabled = true) {
   const records = await loadRecords();
   records[id] = { version: nextVersion(records[id]), item: item || null };
-  await storeRecords(records);
-  return reconcile();
+  const items = await storeRecords(records);
+  return syncEnabled ? reconcile() : items;
 }
