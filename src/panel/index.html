@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estudo em Camadas</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header><div class="brand"><img src="../../assets/icons/48.png" alt=""><div><h1>Estudo em Camadas</h1><p>Seu espaço de estudo</p></div></div></header>
+  <nav aria-label="Seções">
+    <button data-tab="notes" class="active">Marcações</button>
+    <button data-tab="cards">Cartões</button>
+    <button data-tab="review">Revisão</button>
+  </nav>
+  <aside class="sync-bar" aria-label="Sincronização">
+    <span id="sync-status" role="status">Verificando sincronização…</span>
+    <button id="sync-retry" class="btn" hidden>Tentar novamente</button>
+  </aside>
+  <main id="main" aria-live="polite"></main>
+  <p id="status" role="status"></p>
+  <script src="../shared/review.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

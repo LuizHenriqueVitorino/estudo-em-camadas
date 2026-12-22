@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #202641; background: #f7f7fc; font: 14px/1.5 system-ui, sans-serif; }
+header { padding: 20px 16px 16px; background: #fff; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand img { width: 42px; height: 42px; }
+h1 { margin: 0; font-size: 19px; line-height: 1.25; }
+p { margin: 0; }
+header p, .muted { color: #626b83; font-size: 12px; }
+nav { display: flex; padding: 0 12px; gap: 4px; background: white; border-bottom: 1px solid #dddfee; }
+button { cursor: pointer; font: 600 13px system-ui, sans-serif; }
+nav button { flex: 1; padding: 11px 4px; border: 0; border-bottom: 3px solid transparent; color: #555e76; background: transparent; }
+nav button.active { color: #5033b8; border-bottom-color: #6747dc; }
+main { padding: 16px; }
+h2 { font-size: 17px; margin: 0 0 10px; }
+.entry { background: white; border: 1px solid #e0e2ef; border-radius: 12px; padding: 13px; margin: 10px 0; overflow-wrap: anywhere; }
+blockquote { border-left: 3px solid #a18bef; padding-left: 10px; margin: 8px 0; white-space: pre-wrap; }
+.entry a { color: #5033b8; }
+.entry .note { white-space: pre-wrap; margin: 8px 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.btn { border: 1px solid #d5d4e9; border-radius: 8px; padding: 7px 10px; background: white; color: #48349d; }
+.primary { background: #563bc3; border-color: #563bc3; color: white; }
+.danger { color: #9a3447; }
+.empty { padding: 20px 12px; border: 1px dashed #c7c9df; border-radius: 12px; color: #525b75; }
+#status { color: #9a3447; padding: 0 16px; }
+textarea, input { width: 100%; font: inherit; padding: 8px; border: 1px solid #bfc5d8; border-radius: 8px; }
+label { display: block; margin: 8px 0; }
+.sync-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 16px; background: #eeebff; color: #48349d; font-size: 12px; }
+.sync-bar .btn { flex-shrink: 0; }
+.sync-bar .pending { color: #853a24; }
+[hidden] { display: none !important; }
+.card-source { margin: 5px 0 10px; }
+.entry > button { margin-top: 4px; }

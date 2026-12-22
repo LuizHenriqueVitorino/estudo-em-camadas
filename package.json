@@ -1,0 +1,13 @@
+{
+  "name": "estudo-em-camadas",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Extensão Chrome para marcações e revisão de flashcards.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "ci": "npm run check && npm test && npm run build"
+  }
+}

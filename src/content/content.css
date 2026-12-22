@@ -1,0 +1,12 @@
+::highlight(ec-yellow) { background-color: #ffe380; color: #211900; }
+::highlight(ec-blue) { background-color: #a8d9ff; color: #09243a; }
+::highlight(ec-purple) { background-color: #d9c4ff; color: #261342; }
+#ec-toolbar, #ec-editor { position: fixed; z-index: 2147483647; font: 14px/1.4 system-ui, sans-serif; color: #182038; background: #fff; border: 1px solid #d9dcec; border-radius: 12px; box-shadow: 0 5px 24px #18203835; padding: 8px; }
+#ec-toolbar { display: flex; gap: 5px; }
+#ec-toolbar button, #ec-editor button { font: 600 13px system-ui, sans-serif; border: 0; border-radius: 7px; background: #ede9ff; color: #342478; padding: 8px 10px; cursor: pointer; }
+#ec-toolbar button:hover, #ec-editor button:hover { background: #dcd3ff; }
+#ec-editor { width: min(320px, 85vw); padding: 14px; }
+#ec-editor label { display: block; margin: 7px 0; font-weight: 600; }
+#ec-editor textarea, #ec-editor select { box-sizing: border-box; width: 100%; font: 14px system-ui, sans-serif; color: #182038; background: white; border: 1px solid #bfc5d8; border-radius: 6px; padding: 7px; }
+#ec-editor textarea { min-height: 65px; resize: vertical; }
+#ec-editor .ec-editor-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
